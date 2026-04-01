@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Quotes</title>
+    <style>
+        html, * {
+            box-sizing: border-box;
+            font-family: Roboto, Helvetica, sans-serif;
+            padding: 0;
+            margin: 0;
+        }
+        body {
+            width: 100%;
+            padding: 0;
+        }
+        div#main {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 36px 12px;
+        }
+        .form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+        }
+        .form-item {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 8px;
+        }
+        .form-item > input {
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px 12px;
+        }
+        button[type="submit"] {
+            border: none;
+            background-color: dodgerblue;
+            color: white;
+            padding: 8px 16px;
+            margin-left: auto;
+            border-radius: 4px;
+        }
+        section {
+            padding: 16px;
+        }
+        h1, h2 {
+            padding: 12px 0;
+        }
+        #quotes > .quote {
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-bottom-width: 0;
+            font-size: 14px;
+        }
+        #quotes > .quote:last-child {
+            border-bottom-width: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <section>
+        <form method="POST"  action="/save-quote">
+            <div class="form">
+                <div class="form-item">
+                    <label for="author">Author</label>
+                    <input id="author" name="author" placeholder="Author"/>
+                </div>
+                <div class="form-item">
+                    <label for="quote">Quote</label>
+                    <input id="quote" name="quote" placeholder="Quote"/>
+                </div>
+                <button type="submit">Save Quote</button>
+            </div>
+        </form>
+        </section>
+        <section>
+            <h2>Quote of the day:</h2>
+            {{quoteOfTheDay}}
+        </section>
+        <section id="quotes">
+            <h1>Saved Quotes</h1>
+            {{quotes}}
+        </section>
+    </div>
+</body>
+</html>
